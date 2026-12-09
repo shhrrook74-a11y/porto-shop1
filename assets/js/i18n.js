@@ -152,6 +152,8 @@
       'Bags, Clothing, T-Shirts, Shoes, Watches and much more...': 'حقائب، ملابس، تيشيرتات، أحذية، ساعات والمزيد...',
       'View Sale': 'تسوقي التخفيضات',
       'Mega Sale': 'تخفيضات كبرى',
+      'SALE': 'تخفيضات',
+      'MANY ITEMS': 'منتجات كثيرة',
       'Up to 70% Off': 'خصم يصل إلى 70%',
 
       'DRONE + CAMERAS': 'درون + كاميرات',
@@ -480,6 +482,8 @@
       'Bags, Clothing, T-Shirts, Shoes, Watches and much more...': 'Sacs, vêtements, t-shirts, chaussures, montres et bien plus...',
       'View Sale': 'Voir les promos',
       'Mega Sale': 'Méga soldes',
+      'SALE': 'SOLDES',
+      'MANY ITEMS': 'NOMBREUX ARTICLES',
       'Up to 70% Off': 'Jusqu’à 70 % de réduction',
 
       'DRONE + CAMERAS': 'DRONES + CAMÉRAS',

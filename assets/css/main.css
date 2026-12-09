@@ -1458,6 +1458,70 @@ textarea {
   width: 113px;
   margin: 2px auto 4px;
 }
+.sale-badge-wrap {
+  position: relative;
+  width: 113px;
+  height: 113px;
+  margin: 2px auto 4px;
+}
+.sale-badge-wrap .sale-badge {
+  width: 113px;
+  height: 113px;
+  margin: 0;
+}
+.sale-badge-alt {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+}
+.sale-badge-alt::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+.sale-badge-alt strong {
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.sale-badge-alt small {
+  margin-top: 5px;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+[data-lang='ar'] .sale-badge-wrap .sale-badge,
+[data-lang='fr'] .sale-badge-wrap .sale-badge {
+  display: none;
+}
+[data-lang='ar'] .sale-badge-alt,
+[data-lang='fr'] .sale-badge-alt {
+  display: flex;
+}
+[data-lang='ar'] .sale-badge-alt strong {
+  font-size: 23px;
+  font-weight: 700;
+}
+[data-lang='fr'] .sale-badge-alt strong {
+  font-size: 24px;
+}
 .sale-percent {
   display: flex;
   align-items: center;
