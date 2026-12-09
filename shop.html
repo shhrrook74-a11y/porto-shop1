@@ -3,12 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem('porto_lang') || 'en';
+        var currency = localStorage.getItem('porto_currency') || 'USD';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('data-currency', currency);
+      } catch (error) {}
+    })();
+  </script>
   <title>Shop – Porto Shop 1</title>
   <meta name="description" content="Shop the Porto Shop 1 collection: fashion, shoes, bags, watches and accessories.">
   <link rel="icon" href="assets/img/logo.png" type="image/png">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body>
+<body data-page="shop">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -49,29 +61,28 @@
   <div class="topbar">
     <div class="container topbar-inner">
       <div class="topbar-left">
-        <details class="switcher">
+        <details class="switcher switcher-lang">
           <summary>
-            <svg class="flag" viewBox="0 0 16 11" aria-hidden="true">
-              <rect width="16" height="11" fill="#fff"/>
-              <g fill="#b22234">
-                <rect width="16" height="1"/><rect y="2" width="16" height="1"/><rect y="4" width="16" height="1"/>
-                <rect y="6" width="16" height="1"/><rect y="8" width="16" height="1"/><rect y="10" width="16" height="1"/>
-              </g>
-              <rect width="7" height="6" fill="#3c3b6e"/>
-              <g fill="#fff">
-                <circle cx="1.2" cy="1" r=".3"/><circle cx="2.8" cy="1" r=".3"/><circle cx="4.4" cy="1" r=".3"/><circle cx="6" cy="1" r=".3"/>
-                <circle cx="1.8" cy="2.5" r=".3"/><circle cx="3.4" cy="2.5" r=".3"/><circle cx="5" cy="2.5" r=".3"/>
-                <circle cx="1.2" cy="4" r=".3"/><circle cx="2.8" cy="4" r=".3"/><circle cx="4.4" cy="4" r=".3"/><circle cx="6" cy="4" r=".3"/>
-              </g>
-            </svg>
-            Eng
+            <span class="lang-flag flag-en" data-lang-flag></span>
+            <span data-lang-label>Eng</span>
             <svg class="ico"><use href="#i-chevron-down"/></svg>
           </summary>
-          <div class="switcher-menu"><a href="#">English</a><a href="#">Français</a></div>
+          <div class="switcher-menu">
+            <a href="#" data-lang-choice="en"><span class="lang-flag flag-en"></span>English</a>
+            <a href="#" data-lang-choice="ar"><span class="lang-flag flag-ar"></span>العربية</a>
+            <a href="#" data-lang-choice="fr"><span class="lang-flag flag-fr"></span>Français</a>
+          </div>
         </details>
-        <details class="switcher">
-          <summary>USD <svg class="ico"><use href="#i-chevron-down"/></svg></summary>
-          <div class="switcher-menu"><a href="#">USD</a><a href="#">EUR</a></div>
+        <details class="switcher switcher-currency">
+          <summary>
+            <span data-currency-label>USD</span>
+            <svg class="ico"><use href="#i-chevron-down"/></svg>
+          </summary>
+          <div class="switcher-menu">
+            <a href="#" data-currency-choice="USD">USD — $</a>
+            <a href="#" data-currency-choice="EUR">EUR — €</a>
+            <a href="#" data-currency-choice="EGP">EGP — E£</a>
+          </div>
         </details>
       </div>
       <div class="topbar-right">
@@ -316,8 +327,13 @@
             </div>
           </div>
 
-          <a class="filter-promo" href="shop.html?cat=cloth" aria-label="Up to 50% off – view sale">
-            <img src="assets/img/megamenu-banner-1.jpg" alt="Up to 50% off – view sale" width="231" height="316" loading="lazy">
+          <a class="filter-promo editorial" href="shop.html?cat=cloth" style="background-image:url('assets/img/post-2.jpg')">
+            <div class="filter-promo-content">
+              <span>Find the Boundaries. Push Through!</span>
+              <strong>Mega Sale</strong>
+              <em>Up to 70% Off</em>
+              <span class="btn btn-light btn-sm">Shop Now</span>
+            </div>
           </a>
         </aside>
 
@@ -504,6 +520,7 @@
   <button class="back-top" id="backTop" type="button" aria-label="Back to top"><svg class="ico"><use href="#i-arrow-up"/></svg></button>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
